@@ -1,0 +1,16 @@
+@echo off
+echo Starting ML Ops Studio Backend...
+cd backend
+if not exist venv (
+    echo Creating virtual environment...
+    python -m venv venv
+)
+call venv\Scripts\activate
+echo Installing dependencies...
+pip install -r requirements.txt -q
+if not exist mlops.db (
+    echo Initializing database and demo model...
+    python init_demo.py
+)
+echo Starting FastAPI server...
+uvicorn main:app --reload
